@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://cwjnm4c52whdh"]
+
+[ext_resource type="Script" uid="uid://cdcusij21mmlj" path="res://components/flag/sign_3.gd" id="1_6ca7l"]
+[ext_resource type="Texture2D" uid="uid://d00fqp6gytnqd" path="res://assets/wintertileset/png/Object/Sign_2.png" id="2_6ca7l"]
+[ext_resource type="Texture2D" uid="uid://dk6bu7j3tv3fy" path="res://assets/wintertileset/png/Object/Sign_1.png" id="3_yrtuf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ca7l"]
+atlas = ExtResource("3_yrtuf")
+region = Rect2(0, 0, 87, 94)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yrtuf"]
+atlas = ExtResource("2_6ca7l")
+region = Rect2(0, 0, 87, 93)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q3ujd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ca7l")
+}],
+"loop": true,
+"name": &"down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yrtuf")
+}],
+"loop": true,
+"name": &"up",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3dfps"]
+size = Vector2(64, 128)
+
+[node name="sign3" type="Area2D"]
+collision_layer = 2
+script = ExtResource("1_6ca7l")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_q3ujd")
+animation = &"down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-32, 0)
+shape = SubResource("RectangleShape2D_3dfps")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
